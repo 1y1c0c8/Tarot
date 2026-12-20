@@ -88,7 +88,7 @@
   });
 
   // 牌面圖檔：1909 年 Pamela Colman Smith 原版偉特塔羅掃描（公有領域，來源 Wikimedia Commons）
-  DECK.forEach((c) => { c.img = 'assets/cards/' + c.id + '.jpg'; });
+  DECK.forEach((c) => { c.img = 'assets/cards/' + c.id + '.jpg?v=20261220'; });
 
   if (DECK.length !== 78) throw new Error('牌組數量錯誤：' + DECK.length);
 
