@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14102a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>塔羅抽牌</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>✦ 塔羅抽牌 ✦</h1>
+  </header>
+
+  <main>
+    <!-- 1. 選擇牌陣 -->
+    <section id="screen-select" class="screen active">
+      <h2 class="step-title">選擇牌陣</h2>
+      <div id="spread-list" class="spread-list" role="radiogroup" aria-label="牌陣"></div>
+      <p id="spread-error" class="error" hidden></p>
+      <label class="question">
+        <span>想問的問題（選填，會出現在結果圖上）</span>
+        <textarea id="question" rows="2" maxlength="200" placeholder="例如：這份新工作適合我嗎？"></textarea>
+      </label>
+      <button id="btn-start" class="btn primary big" disabled>開始洗牌</button>
+    </section>
+
+    <!-- 2. 抽牌 -->
+    <section id="screen-draw" class="screen">
+      <div class="draw-status">
+        <h2 class="step-title" id="draw-spread-name"></h2>
+        <p class="draw-prompt">請靜心想著你的問題，憑直覺點選一張牌</p>
+        <p class="draw-progress">
+          第 <b id="draw-count">1</b> / <span id="draw-total">1</span> 張：<b id="draw-position"></b>
+        </p>
+      </div>
+      <div id="deck" class="deck" aria-label="牌堆"></div>
+      <div class="actions">
+        <button id="btn-back" class="btn ghost">返回</button>
+        <button id="btn-reshuffle" class="btn ghost">重新洗牌</button>
+        <button id="btn-auto" class="btn ghost">隨機幫我抽完</button>
+      </div>
+    </section>
+
+    <!-- 3. 結果 -->
+    <section id="screen-result" class="screen">
+      <h2 class="step-title" id="result-spread-name"></h2>
+      <p class="result-meta" id="result-meta"></p>
+      <p class="result-question" id="result-question" hidden></p>
+      <p class="hint" id="flip-hint">點牌翻開，或按「全部翻開」</p>
+      <div id="board" class="board"></div>
+      <div class="actions">
+        <button id="btn-flip-all" class="btn ghost">全部翻開</button>
+      </div>
+      <ol id="result-list" class="result-list"></ol>
+
+      <div class="share-box">
+        <button id="btn-share" class="btn primary big" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          分享抽牌結果
+        </button>
+        <div class="share-more">
+          <button id="btn-save" class="btn ghost small">儲存圖片</button>
+          <button id="btn-copy-img" class="btn ghost small">複製圖片</button>
+          <button id="btn-copy-text" class="btn ghost small">複製文字</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btn-again" class="btn ghost">再抽一次</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 分享後備視窗：瀏覽器不支援系統分享時顯示 -->
+  <dialog id="share-dialog" class="share-dialog">
+    <p>長按圖片即可儲存或分享</p>
+    <img id="share-preview" alt="抽牌結果圖">
+    <form method="dialog"><button class="btn primary">關閉</button></form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer"><a href="admin.html">管理牌陣</a></footer>
+
+  <script src="js/cards.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
