@@ -87,3 +87,7 @@ js/app.js         抽牌流程與分享
 js/admin.js       後台編輯與 GitHub 發布
 data/spreads.json 牌陣資料
 ```
+
+## 更新後畫面沒變？
+
+GitHub Pages 會讓瀏覽器快取檔案約 10 分鐘。改了 CSS、JS 或牌面圖檔時，請把 `index.html`、`admin.html` 裡的 `?v=` 版本號，以及 `js/cards.js` 圖檔路徑的 `?v=` 一起改成新的值（例如當天日期），使用者重新整理就會拿到新檔案。
