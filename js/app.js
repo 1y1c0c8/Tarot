@@ -158,8 +158,10 @@
     const reversed = state.spread.allowReversed ? randInt(2) === 1 : false;
     state.draws.push({ card: T.DECK[cardIndex], reversed });
     if (navigator.vibrate) navigator.vibrate(10);
+    T.loadCardImage(state.draws[state.draws.length - 1].card);
     if (state.draws.length >= total) {
-      setTimeout(showResult, 450);
+      const ready = T.preloadCards(state.draws.map((d) => d.card));
+      Promise.all([ready, new Promise((r) => setTimeout(r, 450))]).then(showResult);
     } else {
       updateProgress();
     }

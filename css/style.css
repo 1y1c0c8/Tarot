@@ -70,7 +70,7 @@ textarea, input, select {
 .deck { display: flex; flex-wrap: wrap; justify-content: center; padding: 10px 0 10px 30px; row-gap: 12px; }
 .deck .dcard {
   --w: 52px;
-  width: var(--w); height: calc(var(--w) * 1.6); margin-left: calc(var(--w) * -0.58);
+  width: var(--w); height: calc(var(--w) * 12 / 7); margin-left: calc(var(--w) * -0.58);
   border: none; padding: 0; border-radius: 4px; cursor: pointer;
   background: center / cover no-repeat; box-shadow: -2px 2px 6px rgba(0, 0, 0, .5);
   transition: transform .18s ease, opacity .35s ease;

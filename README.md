@@ -2,10 +2,16 @@
 
 輕量的線上塔羅抽牌網站，給遠端解牌用：抽牌者選牌陣、抽牌，再把結果圖分享給解牌者。網站本身不做解牌。
 
-- 完整 78 張牌（22 張大阿爾克那、56 張小阿爾克那，含宮廷牌），正逆位隨機（使用 `crypto.getRandomValues`）
+- 完整 78 張偉特塔羅牌（22 張大阿爾克那、56 張小阿爾克那，含宮廷牌），正逆位隨機（使用 `crypto.getRandomValues`）
 - 後台可新增、編輯、刪除牌陣，用拖拉的方式擺放牌位，可設定橫放（例如凱爾特十字的阻礙牌）
 - 抽完產生結果圖，透過系統分享選單分享（iPhone 上有拷貝照片、儲存影像、AirDrop、LINE 等），也可直接儲存圖片、複製圖片、複製文字
 - 純靜態網站，沒有後端、沒有外部相依套件，可免費放在 GitHub Pages
+
+## 牌面圖檔來源
+
+`assets/cards/` 是 1909 年 Pamela Colman Smith 繪製、Rider 出版的原版偉特塔羅（Rider-Waite-Smith）掃描檔，取自 [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck_(Roses_%26_Lilies))，在美國屬於公有領域。圖檔已裁切並縮成 420×720。檔名對應 `js/cards.js` 裡每張牌的 `id`，想換別的牌組時，用同樣檔名替換即可。
+
+注意：這不是 1971 年 U.S. Games 的重新上色版（那一版牌角印有版權標示）。
 
 ## 部署到 GitHub Pages
 
@@ -73,6 +79,7 @@ python3 -m http.server 8000
 index.html        抽牌頁
 admin.html        牌陣管理
 css/              樣式
+assets/cards/     78 張偉特牌圖檔
 js/cards.js       78 張牌資料
 js/render.js      牌面、牌陣版面與結果圖繪製
 js/store.js       讀取牌陣
