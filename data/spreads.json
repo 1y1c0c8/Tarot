@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "spreads": [
+    {
+      "id": "single",
+      "name": "單張牌",
+      "description": "針對一個問題抽一張牌，快速得到指引。",
+      "allowReversed": true,
+      "positions": [
+        {
+          "label": "指引",
+          "x": 0,
+          "y": 0,
+          "rotate": 0
+        }
+      ]
+    },
+    {
+      "id": "three-time",
+      "name": "時間之流",
+      "description": "過去、現在、未來三張牌，看事情的發展脈絡。",
+      "allowReversed": true,
+      "positions": [
+        {
+          "label": "過去",
+          "x": 0,
+          "y": 0,
+          "rotate": 0
+        },
+        {
+          "label": "現在",
+          "x": 1,
+          "y": 0,
+          "rotate": 0
+        },
+        {
+          "label": "未來",
+          "x": 2,
+          "y": 0,
+          "rotate": 0
+        }
+      ]
+    },
+    {
+      "id": "two-choices",
+      "name": "二擇一",
+      "description": "面臨兩個選擇時，比較各自的現況與結果。",
+      "allowReversed": true,
+      "positions": [
+        {
+          "label": "現況",
+          "x": 1,
+          "y": 0,
+          "rotate": 0
+        },
+        {
+          "label": "選擇 A 的過程",
+          "x": 0,
+          "y": 1,
+          "rotate": 0
+        },
+        {
+          "label": "選擇 B 的過程",
+          "x": 2,
+          "y": 1,
+          "rotate": 0
+        },
+        {
+          "label": "選擇 A 的結果",
+          "x": 0,
+          "y": 2,
+          "rotate": 0
+        },
+        {
+          "label": "選擇 B 的結果",
+          "x": 2,
+          "y": 2,
+          "rotate": 0
+        }
+      ]
+    },
+    {
+      "id": "celtic-cross",
+      "name": "凱爾特十字",
+      "description": "經典十張牌陣，全面分析一件事的來龍去脈。",
+      "allowReversed": true,
+      "positions": [
+        {
+          "label": "現況",
+          "x": 1,
+          "y": 1.5,
+          "rotate": 0
+        },
+        {
+          "label": "阻礙",
+          "x": 1,
+          "y": 1.5,
+          "rotate": 90
+        },
+        {
+          "label": "目標",
+          "x": 1,
+          "y": 0.5,
+          "rotate": 0
+        },
+        {
+          "label": "根源",
+          "x": 1,
+          "y": 2.5,
+          "rotate": 0
+        },
+        {
+          "label": "過去",
+          "x": 0,
+          "y": 1.5,
+          "rotate": 0
+        },
+        {
+          "label": "近期未來",
+          "x": 2,
+          "y": 1.5,
+          "rotate": 0
+        },
+        {
+          "label": "自我",
+          "x": 3.2,
+          "y": 3,
+          "rotate": 0
+        },
+        {
+          "label": "環境",
+          "x": 3.2,
+          "y": 2,
+          "rotate": 0
+        },
+        {
+          "label": "希望與恐懼",
+          "x": 3.2,
+          "y": 1,
+          "rotate": 0
+        },
+        {
+          "label": "結果",
+          "x": 3.2,
+          "y": 0,
+          "rotate": 0
+        }
+      ]
+    }
+  ]
+}

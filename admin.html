@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#14102a">
+  <title>塔羅抽牌｜牌陣管理</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>牌陣管理</h1>
+    <p class="hint"><a href="./">← 回抽牌頁</a></p>
+  </header>
+
+  <main class="admin">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>牌陣列表</h2>
+        <button id="btn-new" class="btn small">＋ 新增牌陣</button>
+      </div>
+      <ul id="spread-list" class="admin-list"></ul>
+    </section>
+
+    <section class="panel" id="editor" hidden>
+      <div class="panel-head">
+        <h2>編輯牌陣</h2>
+        <button id="btn-delete-spread" class="btn small danger">刪除此牌陣</button>
+      </div>
+      <div class="form-grid">
+        <label>名稱<input id="f-name" maxlength="40"></label>
+        <label>說明<input id="f-desc" maxlength="120" placeholder="顯示在牌陣選單上的簡短說明"></label>
+        <label class="check"><input type="checkbox" id="f-reversed"> 允許逆位</label>
+      </div>
+
+      <h3>牌位擺放 <span class="hint">拖拉牌卡調整位置，點選牌卡可編輯</span></h3>
+      <div class="board-tools">
+        <button id="btn-add-pos" class="btn small">＋ 新增牌位</button>
+        <label class="check"><input type="checkbox" id="f-snap" checked> 對齊格線</label>
+      </div>
+      <div class="editor-wrap"><div id="editor-board" class="editor-board"></div></div>
+
+      <div id="pos-panel" class="pos-panel" hidden>
+        <div class="pos-head">第 <b id="pos-index"></b> 張牌</div>
+        <label>牌位名稱<input id="p-label" maxlength="30" placeholder="例如：過去、現況、阻礙"></label>
+        <div class="pos-actions">
+          <button id="p-rotate" class="btn small">橫放 / 直放</button>
+          <button id="p-up" class="btn small" title="抽牌順序往前">順序 ↑</button>
+          <button id="p-down" class="btn small" title="抽牌順序往後">順序 ↓</button>
+          <button id="p-delete" class="btn small danger">刪除牌位</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>儲存</h2>
+        <span id="dirty" class="dirty" hidden>有未發布的變更</span>
+      </div>
+      <div class="actions left">
+        <button id="btn-publish" class="btn primary">發布到網站</button>
+        <button id="btn-download" class="btn small">下載 JSON</button>
+        <label class="btn small file-btn">匯入 JSON<input type="file" id="f-import" accept="application/json,.json"></label>
+        <button id="btn-reload" class="btn small">重新載入</button>
+      </div>
+      <p id="status" class="status"></p>
+
+      <details id="gh-settings">
+        <summary>GitHub 發布設定</summary>
+        <p class="hint">
+          發布會把牌陣寫進 repo 的 <code>data/spreads.json</code>，GitHub Pages 約一分鐘後更新。
+          Token 只存在這台裝置的瀏覽器，不會送到 GitHub 以外的地方。
+          請建立 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>，只勾這個 repo，權限給 Contents：Read and write。
+        </p>
+        <form class="form-grid" onsubmit="return false">
+          <label>擁有者<input id="g-owner" autocomplete="off"></label>
+          <label>Repo<input id="g-repo" autocomplete="off"></label>
+          <label>分支<input id="g-branch" autocomplete="off"></label>
+          <label>檔案路徑<input id="g-path" autocomplete="off"></label>
+          <label class="wide">Token<input id="g-token" type="password" autocomplete="off" placeholder="github_pat_..."></label>
+        </form>
+        <div class="actions left">
+          <button id="btn-gh-save" class="btn small">儲存設定</button>
+          <button id="btn-gh-clear" class="btn small danger">清除 Token</button>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/cards.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
