@@ -4,7 +4,7 @@
 
   const SERIF = '"Noto Serif TC","Songti TC","Source Han Serif TC","PMingLiU",serif';
   const SANS = '-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
-  const RATIO = 1.6; // 牌高 / 牌寬
+  const RATIO = 12 / 7; // 牌高 / 牌寬（與偉特牌圖檔 420×720 相同）
   const GOLD = '#d9b44a';
   const INK = '#171329';
   const TEXT_VS = '\uFE0E'; // 強制以文字（非 emoji）呈現符號
@@ -104,8 +104,41 @@
     return s;
   }
 
-  // ---------- 牌面 ----------
+  // ---------- 牌面圖檔 ----------
+  const images = {};
+  function loadCardImage(card) {
+    if (!card || !card.img) return Promise.resolve(null);
+    if (!images[card.id]) {
+      images[card.id] = new Promise((resolve) => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.onload = () => { images[card.id].img = im; resolve(im); };
+        im.onerror = () => resolve(null);
+        im.src = card.img;
+      });
+    }
+    return images[card.id];
+  }
+  function preloadCards(cards) { return Promise.all(cards.map(loadCardImage)); }
+  function readyImage(card) { const p = images[card.id]; return p && p.img; }
+
+  // 偉特牌圖檔牌面（圖檔未載入時改用自繪牌面）
   function drawCardFace(ctx, card, x, y, w) {
+    const im = readyImage(card);
+    if (!im) return drawDesignedFace(ctx, card, x, y, w);
+    const h = w * RATIO;
+    ctx.save();
+    roundRect(ctx, x, y, w, h, w * 0.05);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.clip();
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(im, x, y, w, h);
+    ctx.restore();
+  }
+
+  // ---------- 自繪牌面（後備） ----------
+  function drawDesignedFace(ctx, card, x, y, w) {
     const h = w * RATIO;
     const r = w * 0.06;
     ctx.save();
@@ -448,7 +481,7 @@
 
   global.Tarot = global.Tarot || {};
   Object.assign(global.Tarot, {
-    RATIO, drawCardAt, drawCardFace, drawCardBack, cardCanvas,
+    RATIO, drawCardAt, drawCardFace, loadCardImage, preloadCards, drawCardBack, cardCanvas,
     layoutSpread, fitCardWidth, renderResultImage, formatTime,
   });
 })(window);
